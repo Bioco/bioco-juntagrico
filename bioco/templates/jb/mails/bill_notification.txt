@@ -8,7 +8,7 @@
 {% config "currency" as currency %}
 {% vocabulary "finance_contact" as v_finance_contact %}
 {% vocabulary "ombudsman_contact" as v_ombudsman_contact %}
-{% blocktrans with fn=member.first_name %}Dear {{ fn }}{% endblocktrans %}
+Liebe:r {{ member.first_name }},
 
 {% blocktrans %}Your current {{ organisation_name }} Bill is ready.{% endblocktrans %}
 {% blocktrans with number=bill.id period=bill.business_year concerning=bill.item_kinds amount=bill.amount|floatformat:2 %}
@@ -25,6 +25,8 @@ IBAN {{ payment_type.iban }}
 {% trans "in favor of" %}
 {{ addr.name }}, {{ addr.zip }} {{ addr.city }}
 
+Hierbei noch ein paar Hinweise zur Rechnung:
+
 Nur du erhältst eine Rechnung für dein Abo. Falls du dein Abo teilst, bitte ich dich, die Rechnung an deine:n Abopartner:in weiterzuleiten.
 So kann er/sie auch seinen/ihren Anteil der Rechnung zahlen.
 Falls du keine Mailadresse von deiner/deinem Abopartner:in hast, kannst du die Rechnung gerne an mich ({{ v_finance_contact }}) senden, dann leite ich sie weiter.
@@ -34,8 +36,8 @@ leisten kann, in den Solidaritätsfonds einzahlt.
 
 Falls du vom Solidaritäts-Fonds unterstützt werden möchtest, kannst du dich sehr gerne bei der Ombudsstelle ({{ v_ombudsman_contact }}) melden.
 
-Falls wir im Jahr 2026 doch noch einen Verlust erreichen sollten, werden wir diesen, wie an
-der ausserordentlichen GV beschlossen, wieder durch eine Bieterrunde ausgleichen.
+Falls wir im Jahr {{ bill.business_year }} (trotz aller Bemühungen dies zu vermeiden) einen Verlust erreichen sollten, werden wir diesen, wie an
+der ausserordentlichen GV im Jahr 2025 beschlossen, durch eine Bieterrunde ausgleichen.
 
 Wenn du noch Fragen zur Rechnung hast oder die Rechnung in Raten zahlen möchtest, kannst du dich bei mir melden.
 Den Einzahlungsschein habe ich bereits der Infomail über Gemüserechnung 2026 beigelegt.

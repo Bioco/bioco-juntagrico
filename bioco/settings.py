@@ -54,9 +54,7 @@ OAUTH2_PROVIDER = {
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [
-            'bioco/templates'
-        ],
+        'DIRS': [os.path.join(BASE_DIR, 'bioco', 'templates')],
         'OPTIONS': {
             'context_processors': [
                 'django.contrib.auth.context_processors.auth',
